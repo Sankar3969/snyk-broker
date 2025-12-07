@@ -7,10 +7,8 @@ broker:
     pullPolicy: Always
   env:
     # Snyk Cloud Integration
-    - name: SNYK_CLIENT_ID
-      value: "dummy-client-id-12345"
-    - name: SNYK_ORG_ID
-      value: "c80de4c1-0d46-45be-93a3-b542f98b0760"
+      SNYK_CLIENT_ID: "dummy-client-id-12345"
+      SNYK_ORG_ID: "c80de4c1-0d46-45be-93a3-b542f98b0760"
 
     # GitHub Integration
     #- name: GITHUB_TOKEN

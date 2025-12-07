@@ -1,4 +1,4 @@
-apiVersion: apps/v1
+apiVersion: v1
 name: snyk-broker
 version: 1.0.0
 description: this chart is for snyk-broker creation 
