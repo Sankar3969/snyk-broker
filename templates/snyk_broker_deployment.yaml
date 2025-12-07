@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: snyk-broker
+  namespace: snyk-broker
+  labels:
+    app: snyk-broker
+    project: aws_build
+    tier: build
+spec:
+  replicas: {{ .Values.broker.replicas }}
+  selector:
+    matchLabels:
+      app: snyk-broker
+      project: aws_build
+      tier: build
+  template:
+    metadata:
+      labels:
+        app: snyk-broker
+        project: aws_build
+        tier: build
+    spec:
+      containers:
+      - name: snyk
+        image: "{{ .Values.broker.image.repository }}:{{ .Values.broker.image.tag }}"
+        imagePullPolicy: {{ .Values.broker.image.pullPolicy }}
+        env:
+          - name: SNYK_CLIENT_ID
+            value: "{{ .Values.broker.env.SNYK_CLIENT_ID }}"
+          - name: SNYK_ORG_ID
+            value: "{{ .Values.broker.env.SNYK_ORG_ID }}"
+          - name: GITHUB_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: snyk-secret
+                key: gitoken
